@@ -1,0 +1,108 @@
+{
+  "mode": "live",
+  "model": "deepseek-flash",
+  "total": 6,
+  "successful": 6,
+  "failed": 0,
+  "results": [
+    {
+      "id": "E001",
+      "inquiry": "我们是某科技公司，计划参加北京的科技展览会，需要一个36平方米的展位，希望提供展台搭建、电源和网络服务，预算为人民币5万元。",
+      "company_name": null,
+      "event_name": "北京科技展览会",
+      "location": "北京",
+      "booth_size_sqm": 36,
+      "budget_cny": 50000,
+      "requirements": [
+        "展位租赁",
+        "展台搭建",
+        "电源",
+        "网络服务"
+      ],
+      "category": "参展咨询",
+      "summary": "某科技公司计划参加北京科技展览会，需要36平方米展位，希望提供展台搭建、电源和网络服务，预算5万元。",
+      "requires_follow_up": true,
+      "status": "ok"
+    },
+    {
+      "id": "E002",
+      "inquiry": "请问上海设计展的观众需要提前预约吗？",
+      "company_name": null,
+      "event_name": "上海设计展",
+      "location": "上海",
+      "booth_size_sqm": null,
+      "budget_cny": null,
+      "requirements": [
+        "观众预约咨询"
+      ],
+      "category": "参观咨询",
+      "summary": "咨询上海设计展观众是否需要提前预约。",
+      "requires_follow_up": true,
+      "status": "ok"
+    },
+    {
+      "id": "E003",
+      "inquiry": "We are Example Studio. We need booth construction and an interpreter. Our budget is USD 3000.",
+      "company_name": "Example Studio",
+      "event_name": null,
+      "location": null,
+      "booth_size_sqm": null,
+      "budget_cny": null,
+      "requirements": [
+        "booth construction",
+        "interpreter"
+      ],
+      "category": "参展咨询",
+      "summary": "Example Studio 需要展位搭建和口译服务，预算为3000美元。",
+      "requires_follow_up": true,
+      "status": "ok"
+    },
+    {
+      "id": "E004",
+      "inquiry": "我们想租一个18平方米的展位，价格是多少？",
+      "company_name": null,
+      "event_name": null,
+      "location": null,
+      "booth_size_sqm": 18,
+      "budget_cny": null,
+      "requirements": [
+        "展位租赁",
+        "价格咨询"
+      ],
+      "category": "参展咨询",
+      "summary": "客户想租一个18平方米的展位，并询问价格。",
+      "requires_follow_up": true,
+      "status": "ok"
+    },
+    {
+      "id": "E005",
+      "inquiry": "谢谢，已收到资料。",
+      "company_name": null,
+      "event_name": null,
+      "location": null,
+      "booth_size_sqm": null,
+      "budget_cny": null,
+      "requirements": [],
+      "category": "其他",
+      "summary": "客户表示已收到资料并致谢。",
+      "requires_follow_up": false,
+      "status": "ok"
+    },
+    {
+      "id": "E006",
+      "inquiry": "华新设计希望参加广州创意展，预算2万元，需要展品运输。",
+      "company_name": "华新设计",
+      "event_name": "广州创意展",
+      "location": "广州",
+      "booth_size_sqm": null,
+      "budget_cny": 20000,
+      "requirements": [
+        "展品运输"
+      ],
+      "category": "参展咨询",
+      "summary": "华新设计希望参加广州创意展，预算2万元，需要展品运输。",
+      "requires_follow_up": true,
+      "status": "ok"
+    }
+  ]
+}
