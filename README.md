@@ -26,7 +26,6 @@ exhibition-llm-demo/
 ├── .env.example                # 环境变量配置模板
 ├── .gitignore                  # Git 忽略规则
 ├── README.md                   # 项目说明
-├── INTERVIEW_NOTES.md          # 面试准备资料
 ├── data/
 │   ├── inquiries.csv           # 中英文咨询样例
 │   └── mock_responses.json     # 离线模拟响应
