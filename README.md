@@ -75,18 +75,7 @@ python3 -m venv .venv
 cp .env.example .env
 ```
 
-### 4.2 配置 DeepSeek API Key
-
-前往 [DeepSeek 开放平台](https://platform.deepseek.com/) 创建 API Key，然后编辑项目根目录下的 `.env` 文件：
-
-```dotenv
-DEEPSEEK_API_KEY=your_actual_key
-DEEPSEEK_MODEL=deepseek-flash
-```
-
-将 `your_actual_key` 替换为自己的真实 API Key。不要公开或提交真实密钥。真实 API 调用需要有效的 API Key、网络连接及可用的 API 账户余额。
-
-### 4.3 运行程序
+### 4.2 运行程序
 
 ```powershell
 .\.venv\Scripts\python.exe main.py
@@ -99,25 +88,6 @@ DEEPSEEK_MODEL=deepseek-flash
 ```
 
 macOS/Linux 用户将上述 Windows Python 路径替换为 `.venv/bin/python` 即可。
-
-### 4.4 模型及 API 参数说明
-
-根据 2026 年 12 月 6 日核对的 DeepSeek 官方文档，`deepseek-flash` 是受支持的 API 模型，旧模型名称 `deepseek-chat` 和 `deepseek-reasoner` 已公告将于 2026 年 7 月 24 日停用。
-
-当前 Flash 模型默认启用思考模式，因此程序使用以下官方支持的参数，明确关闭思考模式，以适应本项目的简单信息提取任务：
-
-```python
-extra_body={"thinking": {"type": "disabled"}}
-```
-
-这属于 API 参数，并非 SDK 专用的模型名称。如果更换 API 提供商后该参数不受支持，应先查阅对应平台的官方文档。直接移除当前 DeepSeek 请求中的该参数可能重新启用思考模式，并消耗更多输出 Token。
-
-官方技术文档：
-
-- [模型与价格](https://api-docs.deepseek.com/quick_start/pricing/)
-- [思考模式](https://api-docs.deepseek.com/guides/thinking_mode/)
-- [JSON 输出模式](https://api-docs.deepseek.com/guides/json_mode/)
-- [版本更新记录](https://api-docs.deepseek.com/updates/)
 
 ## 5. 自定义 Prompt 设计
 
@@ -195,18 +165,3 @@ OK
 - **E001：匿名公司及金额提取。** 正确将匿名公司名称设为 `null`，提取 36 平方米及人民币 50,000 元；但模型将“北京的科技展览会”规范化为“北京科技展览会”，不能据此认定它是正式展会名称。
 - **E003：英文及外币处理。** 在摘要中保留 3,000 美元，并将 `budget_cny` 设为 `null`，没有擅自转换汇率。但真实结果分类为“参展咨询”，Mock 样例分类为“服务咨询”，说明分类边界仍需进一步明确；服务需求字段使用英文，也提示未来可以增加输出语言统一规则。
 - **E005：跟进判断。** 正确识别简单的客户致谢，不需要后续跟进。
-
-### 7.3 当前局限性及未来改进方向
-
-- 目前采用顺序逐条处理，并未使用服务商的批处理 API，也未实现并行请求。
-- JSON Schema 校验仅能验证结构及类型，无法保证事实正确性；地点候选值和其他提取信息仍需要人工复核。
-- 尚未开展规模化测试或系统性的准确率评估。下一步可人工标注 50–100 条经过授权、脱敏的咨询数据，计算字段级准确率和分类 F1 分数，并对比不同 Prompt 的实际表现。
-- Live 模式会将输入发送给外部 API 提供商，输出文件也会保留原始咨询文本。未经适当授权，不应发送或公开真实客户的私人信息；生成的结果应在审核确认安全后再分享。
-
-## 8. GitHub 提交说明
-
-建议将项目发布为 `exhibition-llm-demo` 仓库。
-
-上传之前，请确保 `.env`、`.venv/`、Python 缓存文件及未经审核的真实输出均未被 Git 追踪。项目中的 `output/sample_results.json`（Mock）及经过审核、使用虚构数据生成的 `output/live_sample_results.json`（Live）可以作为独立演示样例保留。
-
-不要提交真实 API Key 或未经审核的客户数据。仓库发布后，在面试提交材料中填写实际 GitHub 仓库链接。
